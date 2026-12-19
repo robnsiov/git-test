@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports: ["8080:8080"]
+  replica:
+    build: .
+    command: ["echo", "shared image"]
+  worker:
+    build:
+      context: .
+      dockerfile: Worker.Dockerfile
+    restart: "no"
+  external:
+    image: alpine:3.22
+    command: ["echo", "external"]
