@@ -1,12 +1,5 @@
-FROM node:22-alpine
-
-WORKDIR /app
-
-COPY package*.json ./
-RUN npm ci
-
-COPY . .
-RUN npm run build
-
-EXPOSE 3000
-CMD ["npm", "start"]
+FROM busybox:1.37
+COPY index.html /www/index.html
+USER 1000
+EXPOSE 8080
+CMD ["httpd","-f","-p","8080","-h","/www"]

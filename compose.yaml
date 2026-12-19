@@ -1,0 +1,9 @@
+services:
+  site:
+    build: .
+    environment:
+      MODE: ${MODE:-demo}
+    volumes: ["data:/data"]
+    ports: ["8080:8080"]
+volumes:
+  data: {}
