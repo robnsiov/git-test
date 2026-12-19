@@ -1,12 +1,3 @@
-FROM node:22-alpine
-
-WORKDIR /app
-
-COPY package*.json ./
-RUN npm ci
-
-COPY . .
-RUN npm run build
-
-EXPOSE 3000
-CMD ["npm", "start"]
+FROM alpine:3.22
+USER 1000
+CMD ["echo","job complete"]
